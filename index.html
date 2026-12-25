@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Receipts: what changed in one year, measured from the chain</title>
+<meta name="description" content="Solana promised faster and cheaper. One day in December 2025 and the same day in 2026, measured block by block, with every upgrade switch checked on-chain.">
+<meta name="author" content="beautyofhelin">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solana Receipts: what changed in one year, measured from the chain">
+<meta property="og:description" content="Solana promised faster and cheaper. One day in December 2025 and the same day in 2026, measured block by block, with every upgrade switch checked on-chain.">
+<meta property="og:url" content="https://beautyofhelin.github.io/solana-receipts/">
+<meta property="og:image" content="https://beautyofhelin.github.io/solana-receipts/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Solana Receipts: average slot time 393 ms to 217 ms, token account deposit 0.002039 to 0.000754 SOL, validator votes 72.2% to 0.0% of transactions.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#receipt">Skip to the receipt</a>
+<header class="wrap">
+  <p class="brand">Solana Receipts</p>
+  <h1>Solana promised faster and cheaper.<br><em>Here’s the receipt.</em></h1>
+  <p class="lede">The same day, one year apart, measured from the chain itself. No press releases.</p>
+  <ul class="headline" id="headline" aria-label="Three biggest changes"></ul>
+</header>
+
+<main class="wrap">
+  <noscript><p class="error">This page needs JavaScript to draw the measurements. The raw numbers are in data/receipts.json.</p></noscript>
+  <p class="error" id="error" role="alert" hidden></p>
+
+  <section aria-labelledby="h-blocks">
+    <h2 id="h-blocks">One block, then and now</h2>
+    <p>Each square is one transaction in a real block from that day: the sampled block with the median number of non-vote transactions. Each block fills at the average pace measured for its day.</p>
+    <div class="controls">
+      <button type="button" id="play" aria-pressed="false">Pause</button>
+      <button type="button" id="slow" aria-pressed="false">Slow motion (5×)</button>
+      <button type="button" id="votes" aria-pressed="false">Hide validator votes</button>
+    </div>
+    <ul class="legend">
+      <li><i class="k u"></i>Non-vote transaction</li>
+      <li><i class="k f"></i>Failed</li>
+      <li><i class="k b"></i>Over the old 1,232-byte limit</li>
+      <li><i class="k v"></i>Validator vote (housekeeping)</li>
+    </ul>
+    <div class="pair">
+      <figure class="chain" data-side="then">
+        <figcaption><strong class="date"></strong><span class="beat"></span></figcaption>
+        <canvas role="img"></canvas>
+        <p class="count"></p>
+      </figure>
+      <figure class="chain" data-side="now">
+        <figcaption><strong class="date"></strong><span class="beat"></span></figcaption>
+        <canvas role="img"></canvas>
+        <p class="count"></p>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-receipt" id="receipt">
+    <h2 id="h-receipt">The receipt</h2>
+    <div class="paper">
+      <p class="paper-head">SOLANA · ONE YEAR<br><span id="paper-dates"></span></p>
+      <ol id="lines"></ol>
+      <p class="paper-foot" id="paper-foot"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-switches">
+    <h2 id="h-switches">Promised. Is it switched on?</h2>
+    <p>Solana turns upgrades on with public on-chain switches called feature gates. Each stamp below is read from those switches, not from an announcement.</p>
+    <p class="status" id="switch-status" role="status"></p>
+    <div class="controls"><button type="button" id="recheck">Check the switches now</button></div>
+    <ul class="stamps" id="stamps"></ul>
+  </section>
+
+  <section aria-labelledby="h-live">
+    <h2 id="h-live">Right now, from your browser</h2>
+    <p>Don’t take the saved numbers on trust. Your browser can ask the chain directly.</p>
+    <div class="controls"><button type="button" id="measure">Measure now</button></div>
+    <dl class="live">
+      <div><dt>Average slot time</dt><dd id="live-slot">not measured yet</dd></div>
+      <div><dt>Deposit for one token account</dt><dd id="live-rent">not measured yet</dd></div>
+      <div><dt>Newest block to newest final block</dt><dd id="live-final">not measured yet</dd></div>
+    </dl>
+    <p class="status" id="live-status" role="status"></p>
+  </section>
+
+  <section aria-labelledby="h-method" class="method">
+    <h2 id="h-method">How this was measured</h2>
+    <p id="method-intro"></p>
+    <ul>
+      <li><b>Average slot time:</b> block time of the last block of the UTC day minus the first, divided by the number of slots between them, skipped slots included. Block times are whole seconds estimated by validators.</li>
+      <li><b>Skipped slots:</b> every slot of the day is counted. A skipped slot is a turn where no block was produced.</li>
+      <li><b>Block contents:</b> a sample of blocks spread evenly over the day, not every block. The figures are averages of that sample. “Largest transaction” is the largest seen in the sample, not of the whole day.</li>
+      <li><b>Votes:</b> a transaction counts as a vote when the only program it runs is the Vote program, read from its logs. The share is of all transactions in the sampled blocks.</li>
+      <li><b>Compute:</b> units actually used by transactions. This is not the same as the block’s cost limit.</li>
+      <li><b>Deposit:</b> what was really paid for brand-new classic token accounts (165 bytes) in the sampled blocks; the most common amount is shown.</li>
+      <li><b>Fee:</b> the middle fee of non-vote transactions in each block, then the middle of those. It leaves out tips paid separately to block builders.</li>
+    </ul>
+    <h3>Limits</h3>
+    <ul>
+      <li>Two single days cannot speak for two years. Traffic moves with the market, so per-second activity says as much about demand as about capacity.</li>
+      <li>Not every change here was caused by an upgrade.</li>
+      <li>A switched-on gate shows a rule is active. It does not show how much apps use it.</li>
+      <li>The live “newest to final” gap is a rough reading through one public server. It is not a wallet’s confirmation time.</li>
+      <li>Last year’s final-block delay is not measured here, so it is not on the receipt.</li>
+    </ul>
+    <h3>Check a block yourself</h3>
+    <p>These are the two blocks drawn above: <span id="specimens"></span>. All sampled slot numbers are in <a href="data/receipts.json">data/receipts.json</a>.</p>
+    <h3>Sources</h3>
+    <ul>
+      <li>Saved measurements: Solana’s public RPC, <a href="https://solana.com/docs/core/clusters">api.mainnet-beta.solana.com</a> (rate limited, not meant for production apps; used here only to collect the data once).</li>
+      <li>Live readings: <a href="https://solana.publicnode.com/">PublicNode’s free Solana RPC</a>, under its <a href="https://www.publicnode.com/terms">terms</a>. No key.</li>
+      <li>Switch addresses: <a href="https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs">Agave’s feature list</a>. Upgrade overview: <a href="https://solana.com/upgrades">solana.com/upgrades</a>.</li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap">
+  <p>By beautyofhelin. An independent project, not affiliated with or endorsed by the Solana Foundation. No wallet, no token, no advice.</p>
+</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

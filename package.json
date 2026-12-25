@@ -1,0 +1,14 @@
+{
+  "name": "solana-receipts",
+  "version": "1.0.0",
+  "description": "What changed on Solana in one year, measured from the chain.",
+  "author": "beautyofhelin",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "serve": "node scripts/serve.mjs",
+    "collect": "node scripts/collect.mjs"
+  }
+}
