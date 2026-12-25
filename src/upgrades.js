@@ -1,0 +1,26 @@
+// Each line on the receipt and the on-chain switches ("feature gates") that prove it.
+// Addresses come from Agave's feature list: https://github.com/anza-xyz/agave/blob/master/feature-set/src/lib.rs
+export const UPGRADES = [
+  { id: 'slot', title: 'Shorter slots', detail: 'Target slot time cut from 400 ms to 200 ms, in four steps (SIMD-0525). Each step takes effect one epoch after its switch turns on.',
+    gates: ['iBRL5RuWhw4yqaAZu96RUULHckHTZAoe2b77qaV38JZ', 'iBRLL3k18HST852F1Mf3Lv83waTNQmmqvKDxvYGwQFL', 'iBRLMc81UjRa8fn8A6eE8bJTnRbgQoPTynM51akENCV', 'iBRLjhJnkmDZgNoZRDMW11d8ZV7HvsL3vAyRjZB5npW'] },
+  { id: 'alpenglow', title: 'Alpenglow', detail: 'A new way for validators to agree on blocks. Votes are no longer sent as transactions on the chain (SIMD-0326).',
+    gates: ['A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS'] },
+  { id: 'rent', title: 'Cheaper deposits, steps 1 to 3', detail: 'The deposit for storing data drops in steps: 6,960 to 6,333, 5,080 and 2,575 lamports per byte (SIMD-0437).',
+    gates: ['4a6f7o7iTcA8hRDCrPLkSatnt5Ykxiu36wo5p1Tt12wC', '61BtM7BkDEE8Yq5fskEVAQT9mYA8qCejJWoLe5apqg81', 'rntCigrTppP5JdZz7K8TyN9sMzLdAcXp8SejYpVpX6D'] },
+  { id: 'blocks', title: 'Higher block limit', detail: 'The block limit was raised to 100 million compute units (SIMD-0286), while slots were still 400 ms. Shorter slots later scaled per-block limits down, to 50 million per block at 200 ms.',
+    gates: ['P1BCUMpAC7V2GRBRiJCNUgpMyWZhoqt3LKo712ePqsz'] },
+  { id: 'txv1', title: 'Bigger transactions', detail: 'A new transaction format with room for up to 4,096 bytes (SIMD-0385).',
+    gates: ['txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL'] },
+  { id: 'sbpf', title: 'A newer program format', detail: 'Programs can be deployed and run in the newer sBPFv3 format.',
+    gates: ['5cC3foj77CWun58pC51ebHFUWavHWKarWyR5UUik7dnC'] },
+  { id: 'mapping', title: 'Less copying inside validators', detail: 'Account data is mapped directly instead of copied.',
+    gates: ['CR3dVN2Yoo95Y96kLSTaziWDAQT2MNEpiWh5cqVq2pNE'] },
+  { id: 'rent45', title: 'Cheaper deposits, steps 4 and 5', detail: 'Two further cuts, to 1,322 and then 696 lamports per byte (SIMD-0437).',
+    gates: ['4FHGMQnBFgEQWE9YVqPQq1gdNUNJGWUC2xkHRgaiQGx6', '4u5Ax8mtSGzGSQsG1cX8XKpizhocnmUTTdZyuxUfKgME'] },
+  { id: 'cpi', title: 'Deeper program calls', detail: 'Programs can call each other 8 levels deep instead of 4 (SIMD-0268).',
+    gates: ['5mT3JqdhEGvkwQWJo7ZhdDyBybq4tQ4paVuy88EQbXUG'] },
+  { id: 'inflation', title: 'Faster drop in inflation', detail: 'The inflation rate would drop 30% a year instead of 15% (SIMD-0550).',
+    gates: ['3jcLEDNBGKmoMcr92WadR7ZWKHqX52im2V7vRrrStz7v'] },
+  { id: 'handover', title: 'Alpenglow fast leader handover', detail: 'Listed by Agave as “SIMD-0326: Alpenglow fast leader handover”.',
+    gates: ['FExvq8oXh3wk3n4vDzLQUFhYWzbyiyhrKSQDmNfucoBN'] },
+];
